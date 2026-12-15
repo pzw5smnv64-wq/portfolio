@@ -460,11 +460,20 @@ const works = [
     imgs:["assets/cq-sakura-goods.jpg","assets/cq-sakura-long.jpg"]
   },
   {
-    title:"成都悠方 · 心愿碰杯季", en:"Make A Wish", cat:"kv", cover:"assets/cd-wish.jpg",
+    title:"成都悠方 · 心愿碰杯季", en:"Make A Wish", cat:"kv", cover:"assets/cd-wish-glass.webp", slide:"assets/cd-wish.jpg",
     hero:["assets/hero-03.webp"],
-    desc:"与 B 站「干杯」结合的跨年档期：以盒子元素搭建商业体建筑，酒杯作为最终亮相。从草稿到成品，并输出完整动画视频脚本与朋友圈宣发物料。",
+    desc:"与 B 站「干杯」结合的跨年档期：以盒子元素搭建商业体建筑，酒杯作为最终亮相。从草稿到成品，并输出完整动画视频脚本、朋友圈宣发物料与电梯门贴。",
     tags:["主视觉","视频脚本","朋友圈宣发"], year:"成都悠方",
-    imgs:["assets/cd-wish.jpg","assets/cd-wish-draft.jpg","assets/cd-wish-goods.jpg"]
+    imgs:["assets/cd-wish-compare.webp","assets/cd-wish-screen.webp","assets/cd-wish-3720.mp4","assets/cd-wish-elevator.jpg"]
+  },
+  {
+    title:"成都摩方 · 摩街年度视觉延展", en:"MOJIE · Annual Visual", cat:"kv", cover:"assets/mojie-cover.webp", introBig:"More Get",
+    desc:"成都摩方「摩街」2025 年度视觉延展：以黄色为主色、手绘插画人物与 IP 符号构建摩街品牌视觉体系，从主 K、色彩规范、元素拆解出发，延展至品牌灯箱、围挡、刷图、指示牌、小程序、扶梯贴、元素装置、吊旗、周边与打卡装置等全场景物料。",
+    tags:["年度视觉","品牌延展","插画 IP","物料系统"], year:"2025 · 成都摩方",
+    imgs:["assets/mojie-main.webp","assets/mojie-p01.webp","assets/mojie-p02.webp","assets/mojie-p03.webp","assets/mojie-p04.webp",
+      "assets/mojie-p05.webp","assets/mojie-p06.webp","assets/mojie-p07.webp","assets/mojie-p08.webp",
+      "assets/mojie-p09.webp","assets/mojie-p10.webp","assets/mojie-p11.webp","assets/mojie-p12.webp",
+      "assets/mojie-p13.webp","assets/mojie-p14.webp"]
   },
   {
     title:"重庆光环 · 5 周年「零重力计划」", en:"Zero Gravity Plan", cat:"kv", cover:"assets/hero-01.webp",
@@ -557,9 +566,8 @@ const works = [
   const IMG = [
     "assets/hero-01.webp","assets/hero-02.webp","assets/hero-03.webp",
     "assets/hero-05.webp","assets/hero-08.webp",
-    "assets/hero-09.webp","assets/hero-10.webp",
-    "assets/hero-11.webp","assets/hero-12.webp","assets/hero-13.webp","assets/hero-14.webp",
-    "assets/hero-15.webp"
+    "assets/hero-09.webp","assets/hero-10.webp","assets/hero-15.webp",
+    "assets/hero-11.webp","assets/hero-12.webp","assets/hero-13.webp","assets/hero-14.webp"
   ];
   const N = IMG.length;
 
@@ -901,9 +909,10 @@ function render(){
       document.getElementById("lbVid").style.display = "none";
       document.getElementById("lbVid").pause();
       document.getElementById("lbRow").style.display = "none";
-      const big = w.en.split(" ").filter(Boolean).join("<br>");
+      const big = (w.introBig || w.en).split(" ").filter(Boolean).join("<br>");
+      const catLabel = w.introBig ? w.en : "PLACEHOLDER · 待更新";
       intro.innerHTML =
-        `<div class="head"><span>${w.title}</span><span class="cat">PLACEHOLDER · 待更新</span></div>` +
+        `<div class="head"><span>${w.title}</span><span class="cat">${catLabel}</span></div>` +
         `<div class="big">${big}</div>` +
         `<div class="cn">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>` +
         `<div class="foot"><span class="yr"># ${w.year}</span><span class="sig">RAY CHOU</span></div>`;
